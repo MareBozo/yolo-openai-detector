@@ -1,0 +1,35 @@
+"""Image intake and validation. PR-3. See docs/build-sequence.md."""
+
+from __future__ import annotations
+
+import pytest
+
+pytestmark = pytest.mark.skip(reason="scaffold: implement in PR-3")
+
+
+def test_valid_data_uri_decodes() -> None:
+    """A well-formed base64 data URI decodes to an image array."""
+
+
+def test_malformed_base64_returns_400() -> None:
+    """Undecodable base64 returns 400 invalid_image."""
+
+
+def test_oversize_bytes_returns_400() -> None:
+    """Input exceeding MAX_IMAGE_BYTES returns 400 image_too_large."""
+
+
+def test_over_pixel_bound_returns_400() -> None:
+    """Input exceeding MAX_IMAGE_PIXELS returns 400 image_too_large (bomb guard)."""
+
+
+def test_unsupported_type_returns_400() -> None:
+    """A non-image / unsupported MIME type returns 400 invalid_image."""
+
+
+def test_remote_url_is_rejected() -> None:
+    """An http(s):// image URL returns 400 image_url_not_allowed (no SSRF)."""
+
+
+def test_zero_or_multiple_images_returns_400() -> None:
+    """Zero or more than one image returns 400 invalid_image."""

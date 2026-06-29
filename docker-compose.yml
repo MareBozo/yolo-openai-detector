@@ -1,0 +1,27 @@
+"""Fixed-key bearer auth. PR-2. See docs/build-sequence.md."""
+
+from __future__ import annotations
+
+import pytest
+
+pytestmark = pytest.mark.skip(reason="scaffold: implement in PR-2")
+
+
+def test_missing_authorization_header_returns_401() -> None:
+    """A /v1 request with no Authorization header returns 401 in OpenAI error shape."""
+
+
+def test_malformed_authorization_header_returns_401() -> None:
+    """A non-"Bearer <token>" header returns 401."""
+
+
+def test_wrong_key_returns_401() -> None:
+    """An incorrect key returns 401 with code invalid_api_key."""
+
+
+def test_correct_key_passes() -> None:
+    """The configured key is accepted."""
+
+
+def test_app_refuses_to_start_without_api_key() -> None:
+    """Config fails closed: no API_KEY => the app refuses to start (PR-1 boundary)."""

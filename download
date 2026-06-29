@@ -1,0 +1,29 @@
+# ADR 0002 — OpenAI compliance via Chat Completions
+
+- **Status:** Accepted
+- **Date:** 2026-06-29
+- **Supersedes:** an earlier direction toward a custom `/v1/detections` route.
+
+## Context
+
+OpenAI's API has **no object-detection endpoint**. "OpenAI compliant" cannot mean
+"the route OpenAI ships." Two readings exist: (a) a custom OpenAI-styled
+`/v1/detections` route, or (b) speaking a real OpenAI endpoint on the wire so a
+stock OpenAI SDK works unchanged. The requirement is genuine drop-in compatibility.
+
+## Decision
+
+Deliver detection **inside `POST /v1/chat/completions`** with image input — the
+surface every OpenAI-compatible local server implements — plus `GET /v1/models`.
+Detections are returned in `choices[0].message.content` as JSON. No custom
+detection route. A stock OpenAI client changes only `base_url` and `api_key`.
+
+## Consequences
+
+- A detection workload is mapped onto a chat API, producing documented caveats:
+  nominal `usage`, inert text/`tools` fields, single-chunk streaming. These are
+  recorded in `docs/api-compatibility.md`, not hidden.
+- Detection parameters that have no OpenAI equivalent are optional **extensions**
+  (`confidence`, `max_detections`, `classes`) passed via `extra_body`.
+- Target is Chat Completions (broadest SDK/ecosystem support) rather than the
+  Responses API; revisit only with a new ADR.

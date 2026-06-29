@@ -1,0 +1,19 @@
+"""GET /v1/models. PR-6. See docs/build-sequence.md."""
+
+from __future__ import annotations
+
+import pytest
+
+pytestmark = pytest.mark.skip(reason="scaffold: implement in PR-6")
+
+
+def test_models_returns_openai_list_shape() -> None:
+    """Response is {"object":"list","data":[{"id",...}]} in OpenAI shape."""
+
+
+def test_model_ids_map_to_loadable_weights() -> None:
+    """Listed ids correspond to ONNX files discoverable in MODEL_DIR."""
+
+
+def test_models_requires_auth() -> None:
+    """/v1/models requires the bearer key (401 without it)."""

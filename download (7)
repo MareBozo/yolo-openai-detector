@@ -1,0 +1,25 @@
+"""POST /v1/chat/completions — the detection endpoint, OpenAI-compliant.
+
+Orchestrates: auth -> parse OpenAI request -> resolve model -> decode+validate the
+single image -> run inference (off the event loop, concurrency-bounded) ->
+postprocess -> build a standard chat.completion whose message content is the
+detection JSON, with a `usage` object per policy. Honors `response_format`,
+accepts-and-ignores unsupported sampling params, applies the `confidence`,
+`max_detections`, and `classes` extensions, and supports minimal SSE streaming.
+
+Behavior contract: docs/api-compatibility.md and docs/api-reference.md.
+Error taxonomy: docs/architecture.md Section 5.
+
+Implemented in: PR-5 (non-streaming), PR-7 (streaming). See docs/build-sequence.md.
+
+Hard rules (AGENTS.md Sections 4-5):
+- Exactly one image per request (else 400).
+- Base64 data URI only; reject remote URLs (400).
+- Unknown model -> 404 model_not_found.
+- Over concurrency capacity -> 503 overloaded.
+- Detections go INSIDE message content, never in new top-level fields.
+"""
+
+from __future__ import annotations
+
+# PR-5: define `router = APIRouter()` with POST /v1/chat/completions behind auth.

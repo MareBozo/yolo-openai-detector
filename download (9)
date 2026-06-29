@@ -1,0 +1,28 @@
+"""ONNX Runtime inference engine (CPU), with warmup.
+
+Responsibility: load an ONNX detection model from MODEL_DIR, select the execution
+provider (CPU by default; OpenVINO optional on x86), run a warmup inference at
+startup (which gates /ready), and expose a synchronous inference call. Must NOT
+import ultralytics (build-time only). Thread counts come from settings; callers run
+this off the event loop under a concurrency bound (docs/architecture.md Section 4).
+
+Implemented in: PR-4. See docs/build-sequence.md.
+
+Intended interface:
+
+    class DetectionEngine:
+        def __init__(self, model_path, provider, intra_op_threads, inter_op_threads): ...
+        def warmup(self) -> None: ...          # one dummy inference; raise on failure
+        def infer(self, image_chw) -> "RawOutput": ...   # raw model output
+        @property
+        def class_names(self) -> "list[str]": ...
+"""
+
+from __future__ import annotations
+
+
+class DetectionEngine:
+    """ONNX Runtime detection session. See module docstring for the interface."""
+
+    def __init__(self, *args: object, **kwargs: object) -> None:
+        raise NotImplementedError("Implement in PR-4; see docs/build-sequence.md")
